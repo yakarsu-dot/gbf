@@ -1,0 +1,40 @@
+# Varsayılan Tasarım: 1 kW, 300 RPM Eksenel Akılı PCB Jeneratör
+# Topoloji: Sandwich (Rotor-PCB-Rotor), Coreless (bobinsiz)
+#
+# NOT: 1 kW güç, tek PCB stator için oldukça zorlu bir hedeftir.
+# Pratik uygulamada 3-4 adet PCB stator üst üste (stacked) kullanılabilir.
+# Bu tasarım tek PCB stator için optimize edilmiştir.
+
+genel:
+  nominal_guc_W: 1000
+  nominal_hiz_rpm: 300
+  faz_sayisi: 3
+  hedef_gerilim_V: 48       # Hat-hat RMS gerilim
+  guc_faktoru: 0.95
+
+rotor:
+  kutup_sayisi: 16           # 8 kutup çifti (daha yüksek frekans, daha fazla EMK)
+  dis_cap_mm: 300            # Rotor disk dış çapı (büyük çap = daha fazla akı)
+  ic_cap_mm: 120             # Mıknatıs iç çapı
+  miknatıs_kalinlik_mm: 10   # Mıknatıs kalınlığı (kalın = daha fazla B_g)
+  miknatıs_ark_derece: 150   # Elektriksel derece / kutup
+  miknatıs_malzeme: "N42SH"  # Yüksek sıcaklık dereceli (150°C)
+  disk_kalinlik_mm: 12       # Çelik back-iron kalınlığı
+
+stator:
+  katman_sayisi: 6           # 6 katmanlı PCB (daha fazla sarım)
+  bakir_oz: 4                # 4 oz bakır (0.14 mm - kalın)
+  pcb_kalinlik_mm: 2.4       # 6 katman PCB kalınlığı
+  iz_genisligi_mm: 5.0       # Geniş bakır iz (yüksek akım kapasitesi)
+  iz_araligi_mm: 0.5         # İzler arası boşluk
+  dis_cap_mm: 300            # PCB dış çapı
+  ic_cap_mm: 120             # PCB iç çapı (aktif alan)
+  bobin_tipi: "spiral"       # spiral veya dalga
+
+hava_araligi:
+  mekanik_aralik_mm: 1.5     # Her taraftaki mekanik boşluk
+
+sargi:
+  sarim_sayisi_bobin: 8      # Az sarım = düşük direnç
+  paralel_kol: 2             # 2 paralel kol = direnç yarıya iner
+  baglanti: "yildiz"         # yildiz veya ucgen
